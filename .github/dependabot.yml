@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies, "area:build"]
+    ignore:
+      # This application is frozen on Java 8 / Spring Boot 2.7 until the modernisation epic.
+      # Major upgrades (Spring Boot 3, log4j 2) are planned work, not automatic bumps.
+      # Security updates are not affected.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies, "area:ci"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies, "area:build"]
+    ignore:
+      - dependency-name: "maven"
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
