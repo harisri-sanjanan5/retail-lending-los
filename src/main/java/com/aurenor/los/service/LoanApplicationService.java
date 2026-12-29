@@ -177,7 +177,7 @@ public class LoanApplicationService {
         if (creditScore >= 740) {
             return TIER_A;
         }
-        if (creditScore > 680) {
+        if (creditScore >= 680) {
             return TIER_B;
         }
         if (creditScore >= 620) {
