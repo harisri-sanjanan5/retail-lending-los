@@ -61,6 +61,8 @@ public class LoanApplicationServiceTest {
         assertEquals(LoanApplicationService.TIER_A, service.riskTier(740));
         assertEquals(LoanApplicationService.TIER_B, service.riskTier(739));
         assertEquals(LoanApplicationService.TIER_B, service.riskTier(700));
+        assertEquals(LoanApplicationService.TIER_B, service.riskTier(680));
+        assertEquals(LoanApplicationService.TIER_C, service.riskTier(679));
         assertEquals(LoanApplicationService.TIER_C, service.riskTier(650));
         assertEquals(LoanApplicationService.TIER_C, service.riskTier(620));
         assertNull(service.riskTier(619));
